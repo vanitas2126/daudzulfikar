@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { resolvePublicUrl, usePortfolio } from '@/lib/content';
@@ -28,6 +28,10 @@ function Portrait({ name, photoUrl, location }: { name: string; photoUrl: string
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
   const rotate = useTransform(scrollYProgress, [0, 1], [2.4, -1.4]);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [photoUrl]);
 
   return (
     <motion.div ref={ref} style={{ rotate }} className="relative mx-auto w-full max-w-[25rem] lg:max-w-none">
@@ -84,7 +88,7 @@ function Portrait({ name, photoUrl, location }: { name: string; photoUrl: string
             src={photoUrl}
             alt={name}
             onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover object-[50%_28%]"
+            className="h-full w-full object-cover object-[46%_25%]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(120%_95%_at_28%_18%,#fff6d8_0%,#f7dc8f_36%,#c08a55_76%,#7a4a2b_100%)]">

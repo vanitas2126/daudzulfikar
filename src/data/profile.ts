@@ -12,7 +12,7 @@ export const site = {
   github: 'https://github.com/vanitas2126',
   githubUser: 'vanitas2126',
   linkedin: 'https://www.linkedin.com/in/daud-zulfikar-917b5a365',
-  photoUrl: 'images/daud-zulfikar.webp',
+  photoUrl: 'uploads/profile/daud-zulfikar.jpg',
   cvUrl: '',
   /** Isi dengan URL repo portofolio ini jika ingin menampilkan tautan "kode sumber" di footer. */
   sourceRepo: 'https://github.com/vanitas2126/vanitas2126.github.io',
