@@ -86,12 +86,34 @@ export function Certifications() {
   const { content } = usePortfolio();
   const [index, setIndex] = useState<number | null>(null);
 
+  const recognitionEvidence = resolvePublicUrl(content.recognition.evidenceUrl);
+  const recognitionImage =
+    recognitionEvidence && content.recognition.evidenceType !== 'pdf' ? recognitionEvidence : null;
+
+  const modalItems: Certificate[] = recognitionEvidence
+    ? [
+        ...content.certificates,
+        {
+          id: 'uinic-8-uiux',
+          title: content.recognition.title,
+          issuer: content.recognition.issuer,
+          kind: `Kompetisi · ${content.recognition.role}`,
+          date: 'November 2026',
+          credentialId: '662.396/B-1/UINIC/HMPS-IT/UIN-SK/XI/2026',
+          evidenceUrl: content.recognition.evidenceUrl,
+          evidenceType: content.recognition.evidenceType ?? 'image',
+          accent: 'blue',
+          note: content.recognition.note,
+        },
+      ]
+    : content.certificates;
+
   const navigate = useCallback((direction: 1 | -1) => {
     setIndex((current) => {
-      if (current === null || content.certificates.length === 0) return current;
-      return (current + direction + content.certificates.length) % content.certificates.length;
+      if (current === null || modalItems.length === 0) return current;
+      return (current + direction + modalItems.length) % modalItems.length;
     });
-  }, [content.certificates.length]);
+  }, [modalItems.length]);
 
   return (
     <section id="sertifikasi" className="py-24 sm:py-32">
@@ -111,33 +133,75 @@ export function Certifications() {
             <Card key={cert.id} cert={cert} onOpen={() => setIndex(i)} />
           ))}
 
-          <motion.div
+          <motion.article
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={IN_VIEW}
             transition={{ duration: 0.8, ease: EASE }}
-            className="flex min-w-0 flex-col justify-between rounded-[17px] border border-dashed border-ink/20 bg-white/60 p-4 sm:rounded-[20px] sm:p-6"
+            className="group flex min-w-0 flex-col rounded-[17px] border border-dashed border-ink/20 bg-white/60 p-2.5 transition-shadow duration-500 hover:shadow-[0_24px_48px_-32px_rgba(60,35,15,.5)] sm:rounded-[20px] sm:p-3"
           >
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[.12em] text-ink-faint sm:text-[10.5px] sm:tracking-[.14em]">
-                Kompetisi
-              </p>
-              <h3 className="mt-2 break-words font-display text-base font-bold leading-tight tracking-[-.02em] sm:text-xl">
-                {content.recognition.title}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink-soft sm:text-sm">
-                {content.recognition.note}
-              </p>
+            {recognitionEvidence && (
+              <button
+                type="button"
+                onClick={() => setIndex(content.certificates.length)}
+                aria-label={`Lihat bukti sertifikat ${content.recognition.title}`}
+                className="relative overflow-hidden rounded-[12px] bg-paper-warm text-left ring-1 ring-ink/8 sm:rounded-[14px]"
+              >
+                <div className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]">
+                  {recognitionImage ? (
+                    <img
+                      src={recognitionImage}
+                      alt={`Sertifikat ${content.recognition.title} — ${content.recognition.issuer}`}
+                      loading="lazy"
+                      className="aspect-[1.4/1] w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex aspect-[1.4/1] w-full items-center justify-center font-mono text-xs uppercase tracking-[.12em] text-ink-faint">
+                      PDF
+                    </div>
+                  )}
+                </div>
+                <span className="absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </span>
+              </button>
+            )}
+
+            <div className="flex flex-1 flex-col justify-between px-1 pt-3 pb-1 sm:px-2 sm:pt-4 sm:pb-2">
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[.12em] text-ink-faint sm:text-[10.5px] sm:tracking-[.14em]">
+                  Kompetisi
+                </p>
+                <h3 className="mt-1.5 break-words font-display text-[clamp(.95rem,4.3vw,1.15rem)] font-bold leading-[1.15] tracking-[-.02em] sm:text-xl">
+                  {content.recognition.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft sm:text-sm">
+                  {content.recognition.note}
+                </p>
+              </div>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-3 sm:pt-4">
+                {recognitionEvidence ? (
+                  <button
+                    type="button"
+                    onClick={() => setIndex(content.certificates.length)}
+                    className="text-[11px] font-semibold text-ink sm:text-sm"
+                  >
+                    <span className="link-line">Lihat bukti</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <p className="font-mono text-[9px] uppercase tracking-[.12em] text-ink-soft sm:text-[11px] sm:tracking-[.14em]">
+                  {content.recognition.issuer} · {content.recognition.role}
+                </p>
+              </div>
             </div>
-            <p className="mt-6 font-mono text-[9px] uppercase tracking-[.12em] text-ink-soft sm:text-[11px] sm:tracking-[.14em]">
-              {content.recognition.issuer} · {content.recognition.role}
-            </p>
-          </motion.div>
+          </motion.article>
         </div>
       </div>
 
       <CertificateModal
-        cert={index === null ? null : content.certificates[index] ?? null}
+        cert={index === null ? null : modalItems[index] ?? null}
         onClose={() => setIndex(null)}
         onNavigate={navigate}
       />

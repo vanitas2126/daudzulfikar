@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { resolvePublicUrl, usePortfolio } from '@/lib/content';
-import { CountUp, EASE, LiveClock, Magnetic, Reveal } from './ui';
+import { EASE, LiveClock, Magnetic } from './ui';
 
 function Letters({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
@@ -107,28 +107,9 @@ function Portrait({ name, photoUrl, location }: { name: string; photoUrl: string
   );
 }
 
-function Stats({ stats }: { stats: typeof import('@/data/profile').stats }) {
-  return (
-    <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/12 pt-8 sm:mt-20 lg:mt-28 lg:grid-cols-4 lg:gap-x-10">
-      {stats.map((stat, i) => (
-        <Reveal
-          key={stat.label}
-          delay={i * 0.08}
-          className={i > 0 ? 'lg:border-l lg:border-ink/12 lg:pl-10' : undefined}
-        >
-          <p className="font-display text-[clamp(2.3rem,4.6vw,3.8rem)] font-bold leading-none tracking-[-.035em]">
-            <CountUp to={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-          </p>
-          <p className="mt-2.5 max-w-[15rem] text-sm leading-snug text-ink-soft">{stat.label}</p>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
 export function Hero() {
   const { content } = usePortfolio();
-  const { site, stats } = content;
+  const { site } = content;
   const photoUrl = resolvePublicUrl(site.photoUrl);
   const [firstName = '', ...restName] = site.name.trim().split(/\s+/);
   const lastName = restName.join(' ');
@@ -233,8 +214,6 @@ export function Hero() {
             <Portrait name={site.name} photoUrl={photoUrl ?? ''} location={site.location} />
           </div>
         </div>
-
-        <Stats stats={stats} />
       </div>
     </section>
   );

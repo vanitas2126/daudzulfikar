@@ -4,7 +4,7 @@ export const site = {
   initials: 'DZ',
   role: 'Software Engineer & UI/UX Designer',
   headline: 'Software engineer & UI/UX Designer',
-  lead: 'Membangun sistem web yang benar-benar dipakai orang — dari bank sampah di Cibinong sampai toko tani di Desa Purwabakti.',
+  lead: 'Everybody has a chance to improve their world.',
   location: 'Bogor, Jawa Barat',
   timezone: 'Asia/Jakarta',
   email: 'daudzulfikar2126@gmail.com',
@@ -286,13 +286,36 @@ export const certificates: Certificate[] = [
     verifyLabel: 'Verifikasi di HackerRank',
     accent: 'yellow',
   },
+  {
+    id: 'infest-2026-uiux',
+    title: 'Lomba UI/UX Design — Informatics Festival 2026',
+    issuer: 'Universitas PGRI Semarang (UPGRIS)',
+    kind: 'Kompetisi · Peserta',
+    date: '17 Juni 2026',
+    credentialId: '378/INFORMATIKA/FTI/UPGRIS/VI/2026',
+    evidenceUrl: 'uploads/certificates/infest-2026-uiux.jpg',
+    evidenceType: 'image',
+    accent: 'blue',
+    note: 'Peserta tingkat nasional bersama tim Nguliks — Universitas Binaniaga Indonesia.',
+  },
 ];
 
-export const recognition = {
+export type Recognition = {
+  title: string;
+  issuer: string;
+  role: string;
+  note: string;
+  evidenceUrl?: string;
+  evidenceType?: 'image' | 'pdf';
+};
+
+export const recognition: Recognition = {
   title: 'UI/UX Design Competition UINIC 8.0',
   issuer: 'UINIC',
   role: 'Peserta',
   note: 'Kompetisi desain antarmuka pengguna.',
+  evidenceUrl: 'uploads/certificates/uinic-8-uiux.jpg',
+  evidenceType: 'image',
 };
 
 export const publications = [
