@@ -14,8 +14,8 @@ export function Footer() {
               Daud Zulfikar<span className="text-accent-yellow">.</span>
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/65">
-              Software engineer &amp; UI/UX designer. Membangun sistem web yang benar-benar dipakai
-              orang.
+              Software engineer &amp; UI/UX designer. Everybody has a chance to improve
+              their world.
             </p>
           </div>
 
