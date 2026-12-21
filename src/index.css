@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Tema: kertas putih, tinta coklat tua, cahaya ambien
+   biru (dingin) · kuning (dari jas di foto) · coklat (kayu)
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+
+  --color-ink: #1a1512;
+  --color-ink-soft: #5e5349;
+  --color-ink-faint: #9c9186;
+  --color-paper: #ffffff;
+  --color-paper-warm: #fbf9f5;
+  --color-line: rgba(26, 21, 18, 0.12);
+
+  --color-accent-blue: #2f6bff;
+  --color-accent-yellow: #ffc42e;
+  --color-accent-brown: #7a4a2b;
+  --color-blue-soft: #e8efff;
+  --color-yellow-soft: #fff3cf;
+  --color-brown-soft: #f3e8dd;
+  --color-night: #1f140d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-yellow);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* ── Cahaya ambien ─────────────────────────────────────────── */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.blob-drift {
+  animation: blob-drift 30s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+.blob-drift-reverse {
+  animation: blob-drift 42s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate-reverse;
+}
+
+@keyframes blob-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5vw, 4vh, 0) scale(1.1);
+  }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.12 0 0 0 0 0.09 0 0 0 0 0.06 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.26;
+}
+
+/* ── Tombol & tautan ───────────────────────────────────────── */
+/* Tombol didefinisikan di layer components supaya utilitas (mis. `hidden`)
+   tetap menang tanpa perlu `!important`. */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    background-color: var(--color-ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 1rem 1.5rem;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-brown);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(26, 21, 18, 0.2);
+    background-color: rgba(255, 255, 255, 0.65);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 1rem 1.5rem;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+    background-color: #fff;
+  }
+}
+
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-line:hover {
+  background-size: 100% 1px;
+}
+
+/* ── Animasi kecil ─────────────────────────────────────────── */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-blink {
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+@keyframes steam {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+}
+
+.animate-steam {
+  stroke-dasharray: 12 12;
+  animation: steam 2.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .blob-drift,
+  .blob-drift-reverse,
+  .animate-blink,
+  .animate-steam {
+    animation: none;
+  }
+}
